@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Business</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+    }
+    header {
+      background: #0a2540;
+      color: white;
+      padding: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      margin: 0;
+    }
+    nav a {
+      color: white;
+      margin: 0 10px;
+      text-decoration: none;
+    }
+    .hero {
+      text-align: center;
+      padding: 50px;
+      background: linear-gradient(to right, #0a2540, #3a86ff);
+      color: white;
+    }
+    .btn {
+      padding: 10px 20px;
+      background: #ffbe0b;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    .login-box {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      border-radius: 10px;
+    }
+    input {
+      display: block;
+      margin: 10px 0;
+      padding: 8px;
+      width: 100%;
+    }
+    footer {
+      background: #0a2540;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+    }
+  </style>
+</head>
+<body><header>
+  <h1>MyBusiness</h1>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Services</a>
+    <a href="#">Contact</a>
+    <button class="btn" onclick="openLogin()">Login</button>
+  </nav>
+</header><section class="hero">
+  <h2>Welcome to Our Business</h2>
+  <p>Grow your business with us 🚀</p>
+  <button class="btn">Get Started</button>
+</section><div class="login-box" id="loginBox">
+  <h3>Login</h3>
+  <input type="text" id="username" placeholder="Username">
+  <input type="password" id="password" placeholder="Password">
+  <button class="btn" onclick="login()">Submit</button>
+  <button onclick="closeLogin()">Close</button>
+</div><footer>
+  <p>© 2026 MyBusiness. All rights reserved.</p>
+</footer><script>
+  function openLogin() {
+    document.getElementById("loginBox").style.display = "block";
+  }
+  function closeLogin() {
+    document.getElementById("loginBox").style.display = "none";
+  }
+  function login() {
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+    if(user === "admin" && pass === "1234") {
+      alert("Login Successful ✅");
+      closeLogin();
+    } else {
+      alert("Wrong Username or Password ❌");
+    }
+  }
+</script></body>
+</html>
